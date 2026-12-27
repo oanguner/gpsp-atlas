@@ -1,24 +1,60 @@
 {% extends "!footer.html" %}
 
 {% block contentinfo %}
+    <p>
+    {%- if show_copyright %}
+      {%- if hasdoc('copyright') %}
+        {%- trans path=pathto('copyright'), copyright=copyright|e %}&#169; <a href="{{ path }}">Copyright</a> {{ copyright }}.{% endtrans %}
+      {%- else %}
+        {%- trans copyright=copyright|e %}&#169; Copyright {{ copyright }}.{% endtrans %}
+      {%- endif %}
+    {%- endif %}
 
-{{ super() }}
+    <!-- GPSP Atlas visitor counter -->
+    <span style="margin-left:8px;">
+      | Total Visitors:
+      <script type="text/javascript" src="https://counter.websiteout.com/js/7/7/1000/1"></script>
+    </span>
 
-\<span style="margin-left:8px;"> | Total Visitors: \<script type="text/javascript" src="[https://counter.websiteout.com/js/7/7/0/1](https://counter.websiteout.com/js/7/7/0/1)">\</script> \</span>
+    {%- if build_id and build_url %}
+      <span class="build">
+        {%- trans %}Build{% endtrans -%}
+        <a href="{{ build_url }}">{{ build_id }}</a>.
+      </span>
+    {%- elif commit %}
+      <span class="commit">
+        {%- trans %}Revision{% endtrans %} <code>{{ commit }}</code>.
+      </span>
+    {%- endif %}
 
+    {%- if last_updated %}
+      <span class="lastupdated">
+        {%- trans last_updated=last_updated|e %}Last updated on {{ last_updated }}.{% endtrans %}
+      </span>
+    {%- endif %}
+    </p>
 {% endblock %}
+
 
 {% block extrafooter %}
 
 {{ super() }}
 
-\<div style="margin-top:20px; font-size:90%; color:#666;"> \<hr>
+<div style="margin-top:20px; font-size:90%; color:#666;">
+<hr>
 
-\<p> Please report bugs or broken documentation links to \<a href="mailto\:oguzhananguner\@gmail.com"> oguzhananguner\@gmail.com \</a> \</p>
+<p>
+Please report bugs or broken documentation links to
+<a href="mailto:oguzhananguner@gmail.com">
+oguzhananguner@gmail.com
+</a>
+</p>
 
-\<p> The GPSP Atlas project is funded by TÜBİTAK Research Institute for Fundamental Sciences. \</p>
+<p>
+The GPSP Atlas project is funded by
+TÜBİTAK Research Institute for Fundamental Sciences.
+</p>
 
-\</div>
+</div>
 
 {% endblock %}
-
